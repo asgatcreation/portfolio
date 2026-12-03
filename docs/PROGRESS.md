@@ -20,7 +20,7 @@ Where the portfolio stands, newest first. Updated 3 December 2026.
 
 ---
 
-## Security: Astro patched (3 December 2026)
+## Security: Astro patched, and the toolchain cleared (3 December 2026)
 
 `npm audit` reported that the pinned **Astro 7.4.4** carried a moderate advisory: cross-site scripting via
 attribute injection in dynamic tag names ([GHSA-mh32-jxcr-mh9f](https://github.com/advisories/GHSA-mh32-jxcr-mh9f)).
@@ -39,10 +39,21 @@ structured data and `/search.json` (27 entries). In a browser, 14 pages at 360, 
 overflow, no broken images, no console errors at all, and the search box, skill tabs, contact tabs and
 project filters all still work.
 
-**Still open, and deliberately not changed:** nine _moderate_ advisories about `minimatch`, reached through
-ESLint and `typescript-eslint`. It is a denial-of-service in a glob matcher that only ever runs on this
-machine while linting; none of it is shipped to the site. Clearing it means moving the linting tools to
-versions outside the ranges this project pins, which is a separate decision from a security patch.
+**The linting tools were then moved too, and `npm audit` now reports zero vulnerabilities.** The nine
+remaining advisories were all `minimatch`, a denial-of-service in a glob matcher reached through ESLint
+and `typescript-eslint` and never shipped to the site. All three fixes were patch or minor releases:
+
+| Tool                     | Was     | Now     |
+| ------------------------ | ------- | ------- |
+| ESLint                   | 10.14.0 | 10.16.0 |
+| typescript-eslint        | 8.72.1  | 8.74.0  |
+| eslint-plugin-jsx-a11y-x | 0.2.0   | 0.2.1   |
+
+A green `npm run lint` after upgrading a linter proves nothing on its own — a plugin that fails to load
+quietly stops checking. So the linter was tested rather than trusted: it reports 57 files and 127 active
+rules, 31 of the 32 accessibility rules are on at error level, and a throwaway file containing a real
+`<img>` without `alt`, an empty `<a>`, a `tabindex` on a plain `<div>` and an unused variable was caught
+on all four counts before being deleted.
 
 ---
 
