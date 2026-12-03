@@ -1,6 +1,6 @@
 # Progress
 
-Where the portfolio stands, newest first. Updated 24 November 2026.
+Where the portfolio stands, newest first. Updated 3 December 2026.
 
 | Milestone | What it covers                                                                   | Status                                                         |
 | --------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------- |
@@ -17,6 +17,32 @@ Where the portfolio stands, newest first. Updated 24 November 2026.
 | 11        | Checks in CI: Lighthouse budgets, browser tests, spelling                        | Not started                                                    |
 | 12        | Accessibility and performance pass on real devices                               | Accessibility done — 24 November 2026; performance still to do |
 | 13        | Domain, deploy and launch                                                        | Not started                                                    |
+
+---
+
+## Security: Astro patched (3 December 2026)
+
+`npm audit` reported that the pinned **Astro 7.4.4** carried a moderate advisory: cross-site scripting via
+attribute injection in dynamic tag names ([GHSA-mh32-jxcr-mh9f](https://github.com/advisories/GHSA-mh32-jxcr-mh9f)).
+It was found while installing the accessibility tools.
+
+**Astro is now pinned to 7.4.14**, the latest stable 7.4.x — the fix landed in 7.4.13. Same minor version,
+so no features changed.
+
+A second advisory was cleared at the same time: **cross-spawn**, rated _critical_ — command injection on
+Windows when spawning batch files. It is a dependency of a dependency, used only when building, and it was
+fixed without moving any of the versions this project pins itself.
+
+**Checked:** `npm run verify` clean — 0 errors, 28 tests, 23 pages, all 12 social cards, 23 of 23 pages
+passing axe-core. A build with `SITE_URL` set still produces the sitemap (22 URLs), the preview cards, the
+structured data and `/search.json` (27 entries). In a browser, 14 pages at 360, 768 and 1440px: no
+overflow, no broken images, no console errors at all, and the search box, skill tabs, contact tabs and
+project filters all still work.
+
+**Still open, and deliberately not changed:** nine _moderate_ advisories about `minimatch`, reached through
+ESLint and `typescript-eslint`. It is a denial-of-service in a glob matcher that only ever runs on this
+machine while linting; none of it is shipped to the site. Clearing it means moving the linting tools to
+versions outside the ranges this project pins, which is a separate decision from a security patch.
 
 ---
 
