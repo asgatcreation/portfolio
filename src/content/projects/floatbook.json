@@ -28,7 +28,7 @@
   ],
   "demo": "https://floatbook.onrender.com",
   "problem": "POS owners run their business from a notebook and WhatsApp messages. Cash goes missing, failed transactions are forgotten, and the owner can’t see today’s profit without being there.",
-  "note": "Honest note from the README: FloatBook does not connect to Moniepoint, OPay or Palmpay. Data comes from entry at the counter and imported provider statements, through an adapter layer ready for real integrations.",
+  "note": "Honest note from the README: FloatBook does not connect to Moniepoint, OPay or Palmpay. Data comes from entry at the counter and imported provider statements, through an adapter layer ready for real integrations. Free hosting: the first load can take about 30 seconds.",
   "cover": "/img/floatbook/01-landing.jpg",
   "features": [
     "A one-thumb keypad: charges, fees and profit worked out as you type",

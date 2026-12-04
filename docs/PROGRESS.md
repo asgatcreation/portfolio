@@ -1,22 +1,80 @@
 # Progress
 
-Where the portfolio stands, newest first. Updated 3 December 2026.
+Where the portfolio stands, newest first. Updated 4 December 2026.
 
-| Milestone | What it covers                                                                   | Status                                                         |
-| --------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| 1         | Research: every repo read, every demo link checked                               | Done — 11 November 2026                                        |
-| 2         | Visual direction: mockups, chosen and refined                                    | Done — 16 November 2026                                        |
-| 3         | The real site: Astro build of the approved direction                             | Done — 17 November 2026                                        |
-| 4         | Remaining pages: about, services, now, writing, cv, lab, research, uses, privacy | Done — 17 November 2026                                        |
-| 5         | Contact form that really sends (host function, spam check)                       | Done — 17 November 2026                                        |
-| 6         | Search over projects and AsgatArticles                                           | Done — 24 November 2026                                        |
-| 7         | Social preview images, metadata and structured data                              | Done — 23 November 2026                                        |
-| 8         | First AsgatArticles posts                                                        | Not started                                                    |
-| 9         | Online booking                                                                   | Not started                                                    |
-| 10        | Privacy-friendly analytics                                                       | Not started                                                    |
-| 11        | Checks in CI: Lighthouse budgets, browser tests, spelling                        | Not started                                                    |
-| 12        | Accessibility and performance pass on real devices                               | Accessibility done — 24 November 2026; performance still to do |
-| 13        | Domain, deploy and launch                                                        | Not started                                                    |
+| Milestone | What it covers                                                                   | Status                                                                        |
+| --------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| 1         | Research: every repo read, every demo link checked                               | Done — 11 November 2026                                                       |
+| 2         | Visual direction: mockups, chosen and refined                                    | Done — 16 November 2026                                                       |
+| 3         | The real site: Astro build of the approved direction                             | Done — 17 November 2026                                                       |
+| 4         | Remaining pages: about, services, now, writing, cv, lab, research, uses, privacy | Done — 17 November 2026                                                       |
+| 5         | Contact form that really sends (host function, spam check)                       | Done — 17 November 2026                                                       |
+| 6         | Search over projects and AsgatArticles                                           | Done — 24 November 2026                                                       |
+| 7         | Social preview images, metadata and structured data                              | Done — 23 November 2026                                                       |
+| 8         | First AsgatArticles posts                                                        | Not started                                                                   |
+| 9         | Online booking                                                                   | Not started                                                                   |
+| 10        | Privacy-friendly analytics                                                       | Not started                                                                   |
+| 11        | Checks in CI: Lighthouse budgets, browser tests, spelling                        | Not started                                                                   |
+| 12        | Accessibility and performance pass on real devices                               | Accessibility done — 24 November 2026; performance measured — 4 December 2026 |
+| 13        | Domain, deploy and launch                                                        | Not started                                                                   |
+
+---
+
+## Performance measured, and every link checked (4 December 2026)
+
+### Performance: measured, and mostly left alone
+
+| What                                       | Measured                                       |
+| ------------------------------------------ | ---------------------------------------------- |
+| Home page, first load                      | **210 KB**                                     |
+| Largest Contentful Paint                   | **672 ms** (the CarHub screenshot in the hero) |
+| Cumulative Layout Shift                    | **0**                                          |
+| Home page after scrolling all the way down | 2,662 KB, 48 images                            |
+| Whole built site                           | 6,813 KB, 60% of it photographs                |
+
+**Two things that looked like defects were not.** A first measurement said the home page pulled 2.4 MB
+up front and that 25 images had no width or height. Both were wrong. The 2.4 MB was an artefact of
+measuring inside an off-screen iframe, where Chrome ignores `loading="lazy"`; in a real tab the page
+loads 210 KB and the lazy loading works. And the missing dimensions shift nothing, because the layout
+reserves the space in CSS — measured CLS is 0, which is the number that actually matters.
+
+**Converting the photographs was considered and rejected.** Re-encoding the eight largest as WebP saves
+33%, and as JPEG 25%. They are already reasonably compressed, so the whole folder would go from 4,221 KB
+to about 2,846 KB. That saving is real but it is spread across images that load progressively as you
+scroll, it would mean committing a second copy of every screenshot, and it would mean rewriting every
+`<img>` as a `<picture>`. Not worth it against a 210 KB first load. If the photographs ever need to get
+smaller, the note to self is: resize for the galleries, which show 1,240–1,400px files at 289px, rather
+than change the format.
+
+### Links: all 999 of them
+
+`npm run links` now checks every internal link, image, stylesheet, script, PDF and `#anchor` in the built
+site — 999 of them across 23 pages — and fails the build if one does not resolve. It runs in `npm run
+verify` and in CI. It was tested by pointing one link at a missing page and one at a missing anchor, and
+it caught both.
+
+`npm run links -- --external` also visits the outside world. It is deliberately **not** in CI, because it
+would fail when someone else's hosting is asleep rather than when this site is wrong.
+
+**Every live demo and every repository answered.** The four Render demos sleep, so each address gets a
+long timeout and a second attempt:
+
+| Demo        | Woke in                                 |
+| ----------- | --------------------------------------- |
+| CarHub      | 3.3s (already awake)                    |
+| FinanceFlow | 8.0s                                    |
+| FloatBook   | 32.3s from cold                         |
+| TaskFlow    | timed out at 40s, then answered in 2.2s |
+
+**One real defect came out of that.** CarHub, FinanceFlow and TaskFlow all warn that free hosting takes
+time to wake. FloatBook, which took the longest at 32 seconds, said nothing — so a visitor clicking
+"Open live demo" would sit on a blank tab and conclude it was broken. Its note now carries the same
+warning as the others.
+
+**Two false alarms were fixed in the checker rather than in the site.** `https://fonts.googleapis.com`
+answers 404 on its own, correctly, because it is a `preconnect` hint and not a document; those are now
+skipped. LinkedIn answers `999` to anything that is not a person in a browser; that and `403` and `429`
+are now reported as _not checked_ rather than as broken, because claiming either way would be wrong.
 
 ---
 

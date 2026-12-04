@@ -34,3 +34,5 @@ jobs:
         run: npm run build
       - name: Accessibility (axe-core, WCAG 2.1 A and AA)
         run: npm run a11y
+      - name: Links (every internal link and anchor resolves)
+        run: npm run links
