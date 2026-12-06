@@ -8,7 +8,7 @@
   "summary": "A task manager with per-user accounts, priorities, deadlines with times, overdue detection and a clean dark interface, deployed with PostgreSQL.",
   "categories": ["Productivity"],
   "languages": ["Python"],
-  "stack": ["Django 5.0", "Python 3.12", "PostgreSQL", "Gunicorn", "Whitenoise", "Render"],
+  "stack": ["Django 5.0", "Python 3.12", "PostgreSQL", "Gunicorn", "WhiteNoise", "Render"],
   "facts": [],
   "demo": "https://django-todo-app-8dio.onrender.com",
   "code": "https://github.com/asgatcreation/taskflow-app",
@@ -34,12 +34,12 @@
   "why": "A simple product done properly. TaskFlow shows a complete, production-ready Django workflow, from local development to a live deployment with PostgreSQL, user isolation, deadlines and priorities.",
   "hard": [
     ["Per-user isolation", "Every task belongs to one account and every query is scoped to it."],
-    ["Production setup", "Gunicorn, Whitenoise, HSTS and a one-file Render blueprint."]
+    ["Production setup", "Gunicorn, WhiteNoise, HSTS and a one-file Render blueprint."]
   ],
   "radar": [2, 1, 1, 2, 1, 3],
   "arch": {
     "Users & devices": ["Browser"],
-    "Application": ["Django 5", "Gunicorn + Whitenoise"],
+    "Application": ["Django 5", "Gunicorn + WhiteNoise"],
     "Data": ["PostgreSQL"],
     "Services": ["Render"]
   },

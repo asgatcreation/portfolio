@@ -16,6 +16,7 @@ npm run preview   # serve the built site from dist/
 npm run og        # rebuild the social preview cards in public/og/ (commit the result)
 npm run a11y      # axe-core over every built page (WCAG 2.1 A and AA); needs a build first
 npm run links     # every internal link resolves; add -- --external to visit the demos too
+npm run spell     # spell-check the words visitors read; real names go in project-words.txt
 ```
 
 ## Where things live

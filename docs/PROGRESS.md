@@ -1,6 +1,6 @@
 # Progress
 
-Where the portfolio stands, newest first. Updated 4 December 2026.
+Where the portfolio stands, newest first. Updated 6 December 2026.
 
 | Milestone | What it covers                                                                   | Status                                                                        |
 | --------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
@@ -14,9 +14,45 @@ Where the portfolio stands, newest first. Updated 4 December 2026.
 | 8         | First AsgatArticles posts                                                        | Not started                                                                   |
 | 9         | Online booking                                                                   | Not started                                                                   |
 | 10        | Privacy-friendly analytics                                                       | Not started                                                                   |
-| 11        | Checks in CI: Lighthouse budgets, browser tests, spelling                        | Not started                                                                   |
+| 11        | Checks in CI: Lighthouse budgets, browser tests, spelling                        | Spelling done — 6 December 2026; budgets and browser tests still to do        |
 | 12        | Accessibility and performance pass on real devices                               | Accessibility done — 24 November 2026; performance measured — 4 December 2026 |
 | 13        | Domain, deploy and launch                                                        | Not started                                                                   |
+
+---
+
+## Spelling, checked on every push (6 December 2026)
+
+`npm run spell` reads the built pages and checks the words a visitor can actually end up
+reading: the body copy, the tab title, the description a search engine or a chat app prints
+under the link, the `alt` text a screen reader says out loud, and the labels on buttons that
+are only an icon on screen. It runs in `npm run verify` and in CI.
+
+It checks the **built pages**, not the source files. Source is full of class names, identifiers
+and file paths, and checking those would bury a real mistake under hundreds of false alarms.
+
+**Two real mistakes were found**, both product names written next to correctly-spelled ones,
+which is exactly where a technical reader notices:
+
+| Was        | Now            | Where                                                                     |
+| ---------- | -------------- | ------------------------------------------------------------------------- |
+| Whitenoise | **WhiteNoise** | TaskFlow's stack, its production-setup note and its architecture diagram  |
+| Palmpay    | **PalmPay**    | FloatBook's note, in a sentence that spells Moniepoint and OPay correctly |
+
+**Two more looked wrong and were not.** `PYPI` and `ZURI` are set in capitals on purpose, as the
+display lettering on the project cards, beside `NPM`, `GO` and `TEAM PARROT`. They were nearly
+"corrected" into inconsistency with the rest of the card.
+
+The 51 other unknown words are real: the owner's name, Nigerian places and institutions, the
+employers named in the CVs, the project slugs, and tool names. They are listed in
+`project-words.txt`, grouped and commented so it stays obvious what each group is. A typo does
+not belong in that file.
+
+**Tested rather than trusted.** The first version of this check passed a page with two planted
+typos. That turned out to be the test's fault twice over — both plants had landed in a `<meta>`
+tag and a `<script>` block, which are stripped on purpose — but chasing it down showed that
+titles, descriptions and alt text were genuinely not being checked at all, and they are public
+text. They are now included. The final check was proved by planting a mistake in each of the
+four places it claims to cover and watching it fail on every one.
 
 ---
 

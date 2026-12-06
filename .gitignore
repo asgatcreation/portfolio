@@ -7,3 +7,6 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+
+# Text pulled out of the built pages for the spell check
+.spellcheck/

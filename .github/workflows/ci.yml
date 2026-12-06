@@ -36,3 +36,5 @@ jobs:
         run: npm run a11y
       - name: Links (every internal link and anchor resolves)
         run: npm run links
+      - name: Spelling (body text, titles, descriptions and alt text)
+        run: npm run spell

@@ -1,0 +1,8 @@
+{
+  "version": "0.2",
+  "language": "en,en-GB",
+  "dictionaryDefinitions": [{ "name": "project-words", "path": "./project-words.txt", "addWords": true }],
+  "dictionaries": ["en-gb", "project-words", "softwareTerms", "typescript", "node", "html", "css"],
+  "ignoreRegExpList": ["Urls", "Email", "HexValues"],
+  "allowCompoundWords": false
+}

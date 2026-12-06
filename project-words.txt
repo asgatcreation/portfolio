@@ -1,0 +1,66 @@
+# Words that are spelled correctly but are not in any dictionary.
+# A typo does not belong here: fix the content instead.
+
+# The owner, and the brand
+Akanji
+Oluwaseun
+Asgat
+asgat
+asgatcreation
+naija
+
+# Nigerian places, institutions and survey terms, from the CVs
+Bauchi
+Ilorin
+NYSC
+NUBAN
+CAPI
+IPCCS
+UNODC
+microdata
+
+# Employers and clients named in the CVs
+Muzedata
+Patwillsvision
+Rollascriptings
+Zuri
+
+# Project names, and the slugs they appear under in breadcrumbs and addresses
+Curavia
+curavia
+carhub
+authwiki
+financeflow
+floatbook
+naijadata
+naijapay
+ojalive
+taskflow
+
+# Sectors, as they are written on the site
+agri
+agritech
+edtech
+
+# Tools, services and libraries
+Brevo
+Fastify
+Flutterwave
+Gunicorn
+HSTS
+Larastan
+Laravel
+Moniepoint
+OSRM
+Paystack
+Stata
+Supabase
+pytest
+scikit
+
+# Set in capitals on purpose, as display lettering on the project cards
+PYPI
+
+# Parts of addresses that appear as visible text
+gstatic
+onrender
